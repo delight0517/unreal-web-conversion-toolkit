@@ -32,3 +32,21 @@ manual review. This tool does not compile Unreal shaders.
 Run python -B -m unittest discover -s scripts/unreal-web -p test_web_manifest.py
 from the repository root. Exported content remains local unless separately
 approved for distribution.
+
+## Level and material sections
+
+Run export_level.py in Unreal Editor with UNREAL_LEVEL set to the package path
+and UNREAL_LEVEL_DIR set to a fresh output directory. UNREAL_SKIP_MESHES may
+contain a JSON array of mesh object paths to exclude. Some invalid meshes can
+crash the OBJ exporter, so inspect source assets before exporting.
+
+Run export_sections.py with UNREAL_SCENE_JSON pointing to the resulting
+scene.json and UNREAL_SECTION_DIR pointing to a fresh directory. It exports
+multi-material meshes as GLB and records hashes. Match material slots to your
+renderer using the original instance material list. The OBJ exporter can omit
+face material assignments and normal indices. Review results in a glTF viewer.
+
+The PBR helper accepts explicit texture references prefixed with texture: and
+scalar roughness and metallic values. It covers common PBR channels. Custom
+Unreal shader graphs, Blueprint behavior and animation blueprints require
+manual interpretation and validation.
