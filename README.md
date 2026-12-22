@@ -1,0 +1,34 @@
+# Unreal web conversion tools
+
+The new manifest converter, inventory and media export scripts and their tests
+are available under MIT in LICENSE-toolkit.txt. This license does not cover
+Unreal Engine, game assets, textures, audio, characters or third-party code.
+Check rights before sharing exported assets.
+
+## Inventory
+
+Run inventory_unreal.py with Unreal Editor's -ExecutePythonScript option and
+UNREAL_INVENTORY_FILE set to a new absolute JSON file. Enable the Python plugin.
+The inventory lists package paths and asset classes. Select only assets you own
+and write a JSON array of inventory entries to UNREAL_MEDIA_LIST.
+
+## Media
+
+Run export_media.py in Unreal with UNREAL_MEDIA_DIR set to a fresh directory.
+The exporter requests WAV and GLB through installed Unreal exporters and writes
+media-report.json with per-asset status and hashes. Exporter availability depends
+on engine plugins. Inspect failures and verify skeletons, skin weights and clips
+in a glTF viewer. Animation blueprints and sound cues require manual translation.
+
+## Materials and portable metadata
+
+Create a JSON manifest with an assets array. Each entry has type, file and
+optional source, inputs or animations fields. Supported material input names
+are BaseColor, Normal, Roughness, Metallic, AmbientOcclusion and Emissive.
+Run python web_manifest.py input.json output.json. Paths are relative to the input.
+The output records hashes and channel names. Arbitrary shader graphs require
+manual review. This tool does not compile Unreal shaders.
+
+Run python -B -m unittest discover -s scripts/unreal-web -p test_web_manifest.py
+from the repository root. Exported content remains local unless separately
+approved for distribution.
