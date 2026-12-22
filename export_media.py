@@ -11,7 +11,7 @@ paths = json.loads(Path(os.environ["UNREAL_MEDIA_LIST"]).read_text(encoding="utf
 records = []
 for item in paths:
     kind = item["class"]
-    if kind not in {"SoundWave", "SkeletalMesh"}:
+    if kind not in {"SoundWave", "SkeletalMesh", "AnimSequence"}:
         continue
     suffix = ".wav" if kind == "SoundWave" else ".glb"
     name = hashlib.sha256(item["path"].encode()).hexdigest()[:20] + suffix

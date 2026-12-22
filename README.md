@@ -15,7 +15,7 @@ and write a JSON array of inventory entries to UNREAL_MEDIA_LIST.
 ## Media
 
 Run export_media.py in Unreal with UNREAL_MEDIA_DIR set to a fresh directory.
-The exporter requests WAV and GLB through installed Unreal exporters and writes
+The exporter requests WAV and GLB for SoundWave, SkeletalMesh and AnimSequence through installed Unreal exporters and writes
 media-report.json with per-asset status and hashes. Exporter availability depends
 on engine plugins. Inspect failures and verify skeletons, skin weights and clips
 in a glTF viewer. Animation blueprints and sound cues require manual translation.
