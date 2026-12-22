@@ -2,7 +2,7 @@
 // Translate explicitly declared Unreal PBR inputs to Three.js materials.
 export function createPbrMaterial(THREE, inputs, loadTexture) {
   const material=new THREE.MeshStandardMaterial({
-    color: inputs.baseColor && typeof inputs.baseColor!=='string' ? 0xffffff : (inputs.baseColor || 0xffffff),
+    color: typeof inputs.baseColor==='string' && !inputs.baseColor.startsWith('texture:') ? inputs.baseColor : 0xffffff,
     roughness: typeof inputs.roughness==='number' ? inputs.roughness : 1,
     metalness: typeof inputs.metallic==='number' ? inputs.metallic : 0
   });
