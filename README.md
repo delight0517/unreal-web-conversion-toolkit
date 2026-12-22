@@ -50,3 +50,12 @@ The PBR helper accepts explicit texture references prefixed with texture: and
 scalar roughness and metallic values. It covers common PBR channels. Custom
 Unreal shader graphs, Blueprint behavior and animation blueprints require
 manual interpretation and validation.
+
+
+## Scene validation
+
+Run python audit_scene.py scene.json or pass a gzip-compressed JSON file.
+The audit checks source identity, mesh indices, material ranges, references and transforms.
+It exits with a nonzero status for errors. Declared missing geometry is reported as a warning.
+Run python -B -m unittest test_audit_scene to verify the synthetic regression fixtures.
+This audit does not establish visual equivalence or translate Blueprint and shader graphs.
